@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Care Products – Gentle Love for Little Ones</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6B9D;
+    --pink-light: #FFB3D1;
+    --pink-pale: #FFF0F6;
+    --red-light: #FF4D6D;
+    --red-soft: #FF8FA3;
+    --cream: #FFF9FB;
+    --white: #ffffff;
+    --dark: #3a1a2a;
+    --text: #5c2d3f;
+    --text-light: #9b6b7b;
+    --shadow: rgba(255,107,157,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ========== ANIMATED BACKGROUND BUBBLES ========== */
+  .bubbles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.07;
+    animation: floatBubble linear infinite;
+  }
+  .bubble:nth-child(1)  { width:80px;  height:80px;  left:5%;   background:var(--pink);     animation-duration:12s; animation-delay:0s; }
+  .bubble:nth-child(2)  { width:50px;  height:50px;  left:15%;  background:var(--red-light); animation-duration:9s;  animation-delay:2s; }
+  .bubble:nth-child(3)  { width:120px; height:120px; left:30%;  background:var(--pink-light);animation-duration:15s; animation-delay:1s; }
+  .bubble:nth-child(4)  { width:60px;  height:60px;  left:50%;  background:var(--pink);     animation-duration:11s; animation-delay:4s; }
+  .bubble:nth-child(5)  { width:90px;  height:90px;  left:70%;  background:var(--red-soft);  animation-duration:13s; animation-delay:0s; }
+  .bubble:nth-child(6)  { width:40px;  height:40px;  left:85%;  background:var(--pink-light);animation-duration:8s;  animation-delay:3s; }
+  .bubble:nth-child(7)  { width:70px;  height:70px;  left:92%;  background:var(--pink);     animation-duration:10s; animation-delay:5s; }
+
+  @keyframes floatBubble {
+    0%   { transform: translateY(110vh) scale(0.8); opacity:0; }
+    10%  { opacity: 0.07; }
+    90%  { opacity: 0.07; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity:0; }
+  }
+
+  /* ========== NAVBAR ========== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--pink-light);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--red-light);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--pink); }
+  .nav-logo .logo-icon {
+    font-size: 2rem;
+    animation: rockBaby 3s ease-in-out infinite;
+  }
+  @keyframes rockBaby {
+    0%,100% { transform: rotate(-8deg); }
+    50%      { transform: rotate(8deg); }
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--pink);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--pink); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    color: white !important;
+    padding: 8px 22px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 25px var(--shadow) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 60px;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--pink-pale) 50%, #fff0f5 100%);
+    overflow: hidden;
+  }
+  .hero-shapes {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-circle {
+    position: absolute; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-light), var(--pink-pale));
+  }
+  .hero-circle.c1 { width:500px; height:500px; top:-150px; right:-100px; opacity:0.3; animation: spin 20s linear infinite; }
+  .hero-circle.c2 { width:300px; height:300px; bottom:-80px; left:-80px; opacity:0.2; animation: spin 25s linear infinite reverse; }
+  .hero-circle.c3 { width:200px; height:200px; top:20%; left:5%; opacity:0.15; animation: pulse 5s ease-in-out infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 30px;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s ease both;
+    box-shadow: 0 4px 15px var(--shadow);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: var(--dark);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    animation: fadeDown 1s ease 0.2s both;
+  }
+  .hero h1 span { color: var(--pink); }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-light);
+    max-width: 580px;
+    margin: 0 auto 36px;
+    line-height: 1.8;
+    animation: fadeDown 1s ease 0.4s both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown 1s ease 0.6s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    color: white; border: none;
+    padding: 14px 36px; border-radius: 40px;
+    font-size: 1rem; font-weight: 700; font-family: 'Nunito', sans-serif;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    box-shadow: 0 6px 25px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: bounceBtn 3s ease-in-out 2s infinite;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 35px var(--shadow); animation: none; }
+  @keyframes bounceBtn { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .btn-secondary {
+    background: transparent;
+    color: var(--pink);
+    border: 2px solid var(--pink);
+    padding: 14px 36px; border-radius: 40px;
+    font-size: 1rem; font-weight: 700; font-family: 'Nunito', sans-serif;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: var(--pink); color: white; }
+
+  .hero-emojis {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  }
+  .float-emoji {
+    position: absolute; font-size: 2rem;
+    animation: floatEmoji ease-in-out infinite;
+  }
+  .float-emoji:nth-child(1)  { top:15%; left:8%;  animation-duration:4s;  animation-delay:0s; }
+  .float-emoji:nth-child(2)  { top:25%; right:8%; animation-duration:5s;  animation-delay:1s; }
+  .float-emoji:nth-child(3)  { top:60%; left:5%;  animation-duration:4.5s;animation-delay:0.5s; }
+  .float-emoji:nth-child(4)  { top:70%; right:6%; animation-duration:3.5s;animation-delay:2s; }
+  .float-emoji:nth-child(5)  { top:40%; left:2%;  animation-duration:6s;  animation-delay:1.5s; }
+  .float-emoji:nth-child(6)  { top:40%; right:3%; animation-duration:5.5s;animation-delay:0.8s; }
+  @keyframes floatEmoji { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-18px) rotate(5deg); } }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== SECTIONS GENERAL ========== */
+  section { position: relative; z-index: 1; }
+  .section-header {
+    text-align: center; margin-bottom: 60px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+  .section-header h2 span { color: var(--pink); }
+  .section-header p { color: var(--text-light); font-size: 1.05rem; max-width: 550px; margin: 0 auto; }
+  .divider {
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--red-light));
+    border-radius: 4px; margin: 16px auto 0;
+  }
+
+  /* ========== ABOUT ========== */
+  #about {
+    padding: 100px 40px;
+    background: white;
+  }
+  .about-container {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 70px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: linear-gradient(135deg, var(--pink-pale), #fff5f8);
+    border-radius: 30px;
+    padding: 50px 40px;
+    text-align: center;
+    border: 2px solid var(--pink-light);
+    box-shadow: 0 20px 60px var(--shadow);
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .about-card .big-icon { font-size: 5rem; margin-bottom: 16px; display: block; }
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--red-light);
+    margin-bottom: 10px;
+  }
+  .about-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; }
+  .about-badges {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; justify-content: center;
+  }
+  .about-badge {
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    color: white; font-size: 0.75rem; font-weight: 700;
+    padding: 5px 14px; border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; color: var(--dark);
+    margin-bottom: 20px;
+  }
+  .about-text h2 span { color: var(--pink); }
+  .about-text p { color: var(--text-light); line-height: 1.9; margin-bottom: 18px; font-size: 1rem; }
+  .about-features { list-style: none; margin-top: 24px; }
+  .about-features li {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px; font-weight: 600; color: var(--text);
+    font-size: 0.95rem;
+  }
+  .about-features li .check {
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.75rem; flex-shrink: 0;
+  }
+
+  /* ========== PRODUCTS ========== */
+  #products {
+    padding: 100px 40px;
+    background: linear-gradient(180deg, var(--pink-pale) 0%, white 100%);
+  }
+  .products-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  .product-card {
+    background: white;
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    border: 2px solid transparent;
+    box-shadow: 0 8px 30px rgba(255,107,157,0.1);
+    transition: all 0.4s cubic-bezier(.25,.8,.25,1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--pink-pale), #fff5f8);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .product-card:hover { transform: translateY(-8px); border-color: var(--pink-light); box-shadow: 0 20px 50px var(--shadow); }
+  .product-card:hover::before { opacity: 1; }
+  .product-card > * { position: relative; z-index: 1; }
+  .product-icon { font-size: 3.5rem; margin-bottom: 18px; display: block; animation: wobble 3s ease-in-out infinite; }
+  @keyframes wobble { 0%,100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } }
+  .product-card:nth-child(2) .product-icon { animation-delay: 0.5s; }
+  .product-card:nth-child(3) .product-icon { animation-delay: 1s; }
+  .product-card:nth-child(4) .product-icon { animation-delay: 1.5s; }
+  .product-card:nth-child(5) .product-icon { animation-delay: 2s; }
+  .product-card:nth-child(6) .product-icon { animation-delay: 2.5s; }
+  .product-tag {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    color: white; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .product-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--dark); margin-bottom: 10px;
+  }
+  .product-card p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+  .product-btn {
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    color: white; border: none; padding: 10px 26px;
+    border-radius: 30px; font-size: 0.9rem; font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px var(--shadow);
+  }
+  .product-btn:hover { transform: scale(1.05); box-shadow: 0 8px 25px var(--shadow); }
+
+  /* ========== FEATURES STRIP ========== */
+  .features-strip {
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    padding: 50px 40px;
+    overflow: hidden;
+  }
+  .features-ticker {
+    display: flex; gap: 60px; align-items: center;
+    white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+  .features-ticker span {
+    color: white; font-weight: 700; font-size: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ========== CONTACT ========== */
+  #contact {
+    padding: 100px 40px;
+    background: white;
+  }
+  .contact-container {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--dark); margin-bottom: 16px;
+  }
+  .contact-info h2 span { color: var(--pink); }
+  .contact-info p { color: var(--text-light); line-height: 1.8; margin-bottom: 30px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px; padding: 16px 20px;
+    background: var(--pink-pale);
+    border-radius: 16px; border-left: 4px solid var(--pink);
+    transition: transform 0.3s;
+  }
+  .contact-item:hover { transform: translateX(6px); }
+  .contact-item .ci-icon {
+    font-size: 1.5rem; width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .contact-item strong { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); }
+  .contact-item a { color: var(--dark); font-weight: 700; text-decoration: none; font-size: 1rem; }
+  .contact-item a:hover { color: var(--pink); }
+  .contact-form-box {
+    background: linear-gradient(135deg, var(--pink-pale), #fff5f8);
+    border-radius: 28px; padding: 40px 32px;
+    border: 2px solid var(--pink-light);
+    box-shadow: 0 15px 50px var(--shadow);
+  }
+  .contact-form-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--dark); margin-bottom: 24px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid var(--pink-light);
+    border-radius: 12px; font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; background: white; color: var(--text);
+    transition: border-color 0.3s, box-shadow 0.3s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(255,107,157,0.15);
+  }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    color: white; border: none; padding: 14px;
+    border-radius: 14px; font-size: 1rem; font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px var(--shadow); }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.7);
+    padding: 50px 40px 30px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--pink);
+    margin-bottom: 12px;
+  }
+  footer p { font-size: 0.9rem; margin-bottom: 6px; line-height: 1.8; }
+  .footer-links {
+    display: flex; gap: 24px; justify-content: center;
+    list-style: none; margin: 20px 0;
+  }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--pink); }
+  .footer-bottom {
+    margin-top: 30px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem; color: rgba(255,255,255,0.3);
+  }
+  .footer-hearts {
+    color: var(--pink); animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartbeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+  /* ========== WHATSAPP BUTTON ========== */
+  .wa-wrapper {
+    position: fixed; bottom: 32px; right: 32px; z-index: 1000;
+  }
+  .wa-btn {
+    width: 66px; height: 66px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; text-decoration: none;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.45);
+    animation: waPulse 2.5s ease-in-out infinite;
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .wa-btn:hover { transform: scale(1.12); animation: none; }
+  .wa-btn svg { width: 36px; height: 36px; fill: white; }
+  @keyframes waPulse {
+    0%,100% { box-shadow: 0 6px 30px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.4); }
+    50%      { box-shadow: 0 6px 30px rgba(37,211,102,0.45), 0 0 0 16px rgba(37,211,102,0); }
+  }
+  .wa-tooltip {
+    position: absolute; right: 78px; top: 50%; transform: translateY(-50%);
+    background: var(--dark); color: white;
+    font-size: 0.8rem; font-weight: 700;
+    padding: 8px 14px; border-radius: 10px;
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .wa-tooltip::after {
+    content: '';
+    position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+    border: 6px solid transparent; border-left-color: var(--dark);
+  }
+  .wa-btn:hover + .wa-tooltip,
+  .wa-wrapper:hover .wa-tooltip { opacity: 1; }
+
+  /* ========== SCROLL TO TOP ========== */
+  .scroll-top {
+    position: fixed; bottom: 110px; right: 36px; z-index: 999;
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--pink), var(--red-light));
+    border: none; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px var(--shadow);
+    opacity: 0; transition: opacity 0.4s, transform 0.3s;
+    pointer-events: none;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { transform: translateY(-3px); }
+  .scroll-top svg { width: 20px; height: 20px; fill: white; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .about-container, .contact-container { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding: 100px 24px 50px; }
+    #about, #products, #contact { padding: 70px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING BACKGROUND BUBBLES -->
+<div class="bubbles">
+  <div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <span class="logo-icon">🍼</span>
+    <span>Baby<span>Care</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/919043448328" class="nav-cta" target="_blank">💬 WhatsApp Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <div class="hero-shapes">
+    <div class="hero-circle c1"></div>
+    <div class="hero-circle c2"></div>
+    <div class="hero-circle c3"></div>
+  </div>
+  <div class="hero-emojis">
+    <span class="float-emoji">🧸</span>
+    <span class="float-emoji">👗</span>
+    <span class="float-emoji">👟</span>
+    <span class="float-emoji">🎀</span>
+    <span class="float-emoji">🌸</span>
+    <span class="float-emoji">💕</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ Gentle Care for Your Little One</div>
+    <h1>Where Every Product<br>is Made with <span>Love</span> 💕</h1>
+    <p>Premium baby care products — Dresses, Toys & Shoes — crafted with the gentlest ingredients for your precious little one's comfort and well-being.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🛍️ Shop Now</a>
+      <a href="#about" class="btn-secondary">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES TICKER -->
+<div class="features-strip">
+  <div class="features-ticker">
+    <span>🌸 100% Baby-Safe Materials</span>
+    <span>💖 Made with Love</span>
+    <span>✅ Dermatologist Tested</span>
+    <span>🎀 Pink & Cute Styles</span>
+    <span>📦 Fast Delivery</span>
+    <span>🌸 100% Baby-Safe Materials</span>
+    <span>💖 Made with Love</span>
+    <span>✅ Dermatologist Tested</span>
+    <span>🎀 Pink & Cute Styles</span>
+    <span>📦 Fast Delivery</span>
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <div class="section-header" style="padding-top:0;margin-bottom:50px;">
+    <h2>About <span>Baby Care</span></h2>
+    <div class="divider"></div>
+    <p>Our story of love, care, and commitment to your baby's world.</p>
+  </div>
+  <div class="about-container">
+    <div class="about-visual">
+      <div class="about-card">
+        <span class="big-icon">👶</span>
+        <h3>Baby Care Products</h3>
+        <p>Every product is created with love, care, and a commitment to your baby's well-being. We understand that a baby's skin is delicate and deserves the gentlest care.</p>
+        <div class="about-badges">
+          <span class="about-badge">🌸 Dresses</span>
+          <span class="about-badge">🧸 Toys</span>
+          <span class="about-badge">👟 Shoes</span>
+          <span class="about-badge">💕 Skincare</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2>Welcome to <span>Baby Care</span> Products</h2>
+      <p>Where every product is created with love, care, and a commitment to your baby's well-being. We understand that a baby's skin is delicate and deserves the gentlest care.</p>
+      <p>That's why we offer a range of high-quality baby care products designed to provide safety, comfort, and nourishment from day one. Our products are carefully selected and crafted using baby-friendly ingredients, ensuring they are safe, gentle, and effective for everyday use.</p>
+      <p>From skincare essentials to hygiene and wellness products, we are dedicated to helping parents give their little ones the best possible care.</p>
+      <ul class="about-features">
+        <li><span class="check">✓</span> Baby-friendly, dermatologist-tested ingredients</li>
+        <li><span class="check">✓</span> Safe & gentle for everyday use from day one</li>
+        <li><span class="check">✓</span> Wide range: Dresses, Toys, Shoes & Skincare</li>
+        <li><span class="check">✓</span> Committed to comfort, safety & nourishment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products">
+  <div class="section-header">
+    <h2>Our <span>Collections</span></h2>
+    <div class="divider"></div>
+    <p>Adorable, safe, and lovingly designed products for your little bundle of joy.</p>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <span class="product-icon">👗</span>
+      <span class="product-tag">Dresses</span>
+      <h3>Baby Girl Dresses</h3>
+      <p>Soft, breathable, and oh-so-cute dresses in our signature pink and light red palette. Perfect for every occasion.</p>
+      <button class="product-btn" onclick="window.open('https://wa.me/919043448328?text=Hi! I am interested in Baby Dresses','_blank')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">🧸</span>
+      <span class="product-tag">Toys</span>
+      <h3>Soft Baby Toys</h3>
+      <p>Plush, squeaky, and sensory toys designed to spark curiosity and joy in your little one safely.</p>
+      <button class="product-btn" onclick="window.open('https://wa.me/919043448328?text=Hi! I am interested in Baby Toys','_blank')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">👟</span>
+      <span class="product-tag">Shoes</span>
+      <h3>Tiny Baby Shoes</h3>
+      <p>Soft-soled, non-slip baby shoes that protect little feet while staying adorably stylish.</p>
+      <button class="product-btn" onclick="window.open('https://wa.me/919043448328?text=Hi! I am interested in Baby Shoes','_blank')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">🛁</span>
+      <span class="product-tag">Skincare</span>
+      <h3>Baby Skincare</h3>
+      <p>Hypoallergenic lotions, oils and washes — gentle formulas that keep baby's skin soft and nourished.</p>
+      <button class="product-btn" onclick="window.open('https://wa.me/919043448328?text=Hi! I am interested in Baby Skincare','_blank')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">🌟</span>
+      <span class="product-tag">Gift Sets</span>
+      <h3>Baby Gift Bundles</h3>
+      <p>Beautifully curated gift sets — perfect for baby showers, newborns, and special celebrations.</p>
+      <button class="product-btn" onclick="window.open('https://wa.me/919043448328?text=Hi! I am interested in Baby Gift Sets','_blank')">Order Now</button>
+    </div>
+
+    <div class="product-card">
+      <span class="product-icon">🎀</span>
+      <span class="product-tag">Accessories</span>
+      <h3>Baby Accessories</h3>
+      <p>Hair clips, headbands, bibs and more — adorable accessories to complete your baby's look.</p>
+      <button class="product-btn" onclick="window.open('https://wa.me/919043448328?text=Hi! I am interested in Baby Accessories','_blank')">Order Now</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+  <div class="section-header">
+    <h2>Get in <span>Touch</span></h2>
+    <div class="divider"></div>
+    <p>We'd love to hear from you! Reach out for orders, queries, or just to say hello 💕</p>
+  </div>
+  <div class="contact-container">
+    <div class="contact-info">
+      <h2>Let's <span>Connect</span></h2>
+      <p>Have questions about our products? Want to place a bulk order? We're just a message away!</p>
+
+      <div class="contact-item">
+        <div class="ci-icon">📱</div>
+        <div>
+          <strong>Call / WhatsApp</strong>
+          <a href="tel:9043448328">+91 9043448328</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <strong>Email</strong>
+          <a href="mailto:akshayagovintharajan18@gmail.com">akshayagovintharajan18@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">💬</div>
+        <div>
+          <strong>WhatsApp</strong>
+          <a href="https://wa.me/919043448328" target="_blank">Chat with us on WhatsApp</a>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;">
+        <a href="https://wa.me/919043448328" target="_blank" class="btn-primary" style="display:inline-flex;align-items:center;gap:10px;">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:white;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form-box">
+      <h3>💌 Send a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Baby's Mommy / Daddy 😊">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what you're looking for — Dresses, Toys, Shoes..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleFormSubmit()">Send Message 💕</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🍼 Baby Care Products</div>
+  <p>Where every product is made with love, care, and a commitment to your baby's well-being.</p>
+  <p>📱 +91 9043448328 &nbsp;|&nbsp; ✉️ akshayagovintharajan18@gmail.com</p>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/919043448328" target="_blank">WhatsApp</a></li>
+  </ul>
+  <div class="footer-bottom">
+    <p>© 2025 Baby Care Products. Made with <span class="footer-hearts">♥</span> for your little ones.</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<div class="wa-wrapper">
+  <a class="wa-btn" href="https://wa.me/919043448328?text=Hi! I visited your Baby Care website and I am interested in your products 🍼" target="_blank" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+  <div class="wa-tooltip">Chat with us!</div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+</button>
+
+<script>
+  // Scroll-to-top button visibility
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Form submit handler
+  function handleFormSubmit() {
+    const name = document.querySelector('input[type="text"]').value;
+    const msg = document.querySelector('textarea').value;
+    if (!name && !msg) {
+      const waMsg = encodeURIComponent("Hi! I visited Baby Care website and I'm interested in your products!");
+      window.open('https://wa.me/919043448328?text=' + waMsg, '_blank');
+    } else {
+      const waMsg = encodeURIComponent(`Hi! I'm ${name || 'a visitor'} from Baby Care website.\n\n${msg || 'I am interested in your products!'}`);
+      window.open('https://wa.me/919043448328?text=' + waMsg, '_blank');
+    }
+  }
+
+  // Animate elements on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.product-card, .about-container, .contact-container').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
